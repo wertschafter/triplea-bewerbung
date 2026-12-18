@@ -113,7 +113,7 @@ Oben rechts in der Karte „Bewerbung in 2 Minuten“, mit Fortschrittsbalken un
 
 **Verhalten**
 - Antwort antippen genügt: Nach knapp einer halben Sekunde kommt automatisch der nächste Schritt. Kein extra „Weiter“.
-- Über dem nächsten Schritt erscheint eine kurze, witzige Rückmeldung zur Antwort (Sprechblase mit dem TripleA-Zeichen), z. B. „Wer Staubsauger verkaufen kann, kann auch Depots erklären. Den Bankteil bringen wir dir bei.“ Alle Rückmeldungen stehen im Skript im Objekt `REACT`.
+- Über dem nächsten Schritt erscheint eine kurze, witzige Rückmeldung zur Antwort (Sprechblase mit dem TripleA-Zeichen), z. B. „Wer verkaufen kann, kann es auch beibringen. Das Bankwissen packen wir dir obendrauf.“ Alle Rückmeldungen stehen im Skript im Objekt `REACT`.
 - Tastatur: Pfeiltasten wählen, Enter oder Leertaste bestätigt.
 - Pflicht ist entweder eine Datei oder das LinkedIn-Profil.
 - Entwurf bleibt 3 Tage im Browser gespeichert (ohne Dateien). Wer zurückkommt, landet beim ersten offenen Schritt, mit „Neu beginnen“.
