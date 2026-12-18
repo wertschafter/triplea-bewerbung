@@ -59,6 +59,12 @@ Prüf die aktuelle Fassung der Bewerberseite und mach sie besser. Der Anspruch d
 - Karte Kennenlerntag mit Countdown (verschwindet nach dem Termin automatisch)
 - Link „Erst mal schauen, wer wir sind ↓“
 
+**60-Sekunden-Check** (Sand; interaktiver Ablauf im TripleA-Look, ohne Ton; im ersten Bildschirm verlinkt mit „Erst mal reinschauen?“)
+- Startbild mit Play-Knopf. Danach: Intro, vier Fragen (Rolle, Erfahrung, Trainiert?, Kennenlerntag), eine Szene „Vier Schritte. Ein klarer Weg.“ und ein Schluss mit den gewählten Antworten.
+- Antwort antippen: kurze witzige Rückmeldung, nach gut zwei Sekunden geht es von selbst weiter. Kein „Weiter“-Klick.
+- Die Antworten werden sofort ins Formular übernommen. „Bewerbung abschließen“ springt zum Formular, das schon beim Schritt „Wie erreichen wir dich?“ steht.
+- Pause, Zurück, Frage überspringen, „Direkt zum Formular“.
+
 **Zahlen** (weiß; die Zahlen zählen beim Erscheinen hoch)
 - „Das sind wir“ · „Unsere Bilanz.“ / orange: „Testiert von 63.958 Teilnehmern.“
 - 117 „Banken und Sparkassen, die mit uns arbeiten“ · 9.338 „Kundengespräche, bei denen wir live mit am Tisch saßen“ · 8.450 „Workshops und Trainings“ · 63.958 „Teilnehmer in unseren Qualifizierungen“
