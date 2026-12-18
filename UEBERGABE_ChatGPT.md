@@ -88,7 +88,7 @@ Prüf die aktuelle Fassung der Bewerberseite und mach sie besser. Der Anspruch d
 - „TripleA ist deine Zukunft, wenn du …“ (5 Punkte) und „Unsere Kunden wollen keine Trainer, die …“ (Folien vorlesen, alles besser wissen, KI-Konzepte als ihre eigenen verkaufen, unsere Erfolgsstandards ignorieren, beim Applaus schon im Auto sitzen …)
 - „Das bist du?“ + Knopf „Jetzt bewerben“
 
-**Abschluss** (dunkelblau): „Schieb deine Karriere nicht auf die lange Bank.“ / orange: „Willkommen bei der Trainerbank.“ · Kontaktkarte Steffi Leonhardt (Büro +49 6841 187 347-0, office@tripleatrainer.de, Website, LinkedIn).
+**Abschluss** (dunkelblau): „Schieb deine Karriere nicht auf die lange Bank.“ / orange: „Willkommen bei der Trainerbank.“ · Kontaktkarte Steffi Leonhardt (mobil +49 1511 5461091, office@tripleatrainer.de, Website, LinkedIn).
 
 **Fußzeile:** TripleA Trainer® GmbH · Sieberstraße 2 · 66424 Homburg · Impressum · Datenschutz.
 
@@ -171,14 +171,13 @@ Schlägt ein Mailversand fehl, versucht make.com es automatisch noch dreimal im 
 
 ---
 
-## 9  Bitte bestätigen (vor dem Livegang)
+## 9  Geklärt und noch offen
 
-- Zahlen 117 / 9.338 / 8.450 / 63.958: übernommen von tripleatrainer.de. Sind sie aktuell?
-- „Über 20 Trainer, Coaches, Psychologen und Wissenschaftler“ (abgeleitet aus der Teamseite auf tripleatrainer.de/unternehmen).
-- Nennung von Prof. Dr. Hartwig Eckert als wissenschaftliche Begleitung der Methode.
-- „Das Office druckt die Teilnehmerunterlagen und schickt sie an die Sparkasse“, „Planungstool“, „Trainerbriefing“, „KI-Coach“: Darf das so nach außen?
-- Kontakt: Büronummer +49 6841 187 347-0. In der Ausschreibung steht eine Handynummer von Steffi Leonhardt. Welche soll auf die Seite?
+**Freigegeben von der Geschäftsführung (18.12.2026):** Prof. Dr. Hartwig Eckert wird namentlich genannt. Die Kacheln zur Zusammenarbeit (Office druckt und verschickt, Planungstool, Trainerbriefing, KI-Coach) dürfen so nach außen. Kontakt ist Steffi Leonhardt mobil +49 1511 5461091 (wie in der Ausschreibung).
+
+**Noch offen**
+- Zahlen 117 / 9.338 / 8.450 / 63.958 stammen von tripleatrainer.de. Bitte bei Änderungen dort auch hier anpassen.
 - „Abnahmegarantie“ steht bewusst nicht auf der Seite, bis sie im Trainervertrag geklärt ist.
-- Datenschutzhinweise auf tripleatrainer.de/datenschutz: Bewerberdaten, make.com, Talentpool.
+- Datenschutzhinweise auf tripleatrainer.de/datenschutz brauchen einen Abschnitt zu Bewerberdaten (make.com als Dienstleister, Mailversand, Talentpool 12 Monate).
 
 Auf eine wirkungsvolle Umsetzung.
