@@ -1,162 +1,184 @@
-# Übergabe Bewerberseite Vertriebstrainer · TripleA Trainer®
+# Übergabe zur Prüfung: Bewerberseite Vertriebstrainer · TripleA Trainer®
 
-Stand: 18.12.2026 · erstellt von AVA (Claude) · für die Weiterbearbeitung durch ChatGPT
+Stand: 18.12.2026, Version 3 · erstellt von AVA (Claude) · zur kritischen Prüfung durch ChatGPT
 
 ---
 
 ## 1  Dein Auftrag
 
-Du übernimmst eine fertige, live geschaltete Bewerberseite. Überarbeite sie so, dass sich so viele passende Menschen wie möglich mit so wenig Hürden wie möglich bewerben. Das Ergebnis soll **intuitiver, professioneller und bewerberfreundlicher** sein.
+Prüf die aktuelle Fassung der Bewerberseite und mach sie besser. Der Anspruch der Geschäftsführung ist ausdrücklich: **die beste Bewerberseite, die es gibt.** Sie soll kreativ, witzig, innovativ und hochwertig sein, Lust aufs Bewerben machen und zeigen, was für eine starke Marke TripleA ist. Sie darf auf keinen Fall nach KI-Text klingen und nicht abschrecken.
 
-**Was du verbessern sollst**
+**Prüfe bitte vor allem:**
 
-1. **Hürden senken.** Jeder Klick und jedes Feld muss sich lohnen. Prüfe, was weg kann, was optional werden kann und was sich automatisch erledigen lässt. Die meisten Besucher kommen am Handy aus der Instagram- oder LinkedIn-App.
-2. **Erster Bildschirm.** Wer kommt, sieht sofort: Worum geht es, passt das zu mir, und hier kann ich mich bewerben. Das Formular bleibt ganz oben.
-3. **Formular mit Liebe.** Klare Führung, freundliche Mikrotexte und spürbares Feedback bei Hover, Klick, Fokus und Fehlern. Dazu eine Erfolgsmeldung, die sich gut anfühlt. Nichts darf überlappen oder abgeschnitten sein, auf keiner Bildschirmbreite von 320 bis 1920 Pixel.
-4. **Vertrauen.** Persönliche Ansprechpartnerin (Steffi Leonhardt), Datenschutz verständlich, keine leeren Versprechen.
-5. **Qualität.** Barrierefreiheit (Tastatur, Fokus, Kontraste, `prefers-reduced-motion`) und schnelle Ladezeit. Keine externen Dienste, die Daten an Dritte schicken (keine Google Fonts, kein Tracking).
-
-**Was du nicht ändern darfst** (sonst kommen keine Bewerbungen mehr an)
-
-- Die **Webhook-Adresse** in `CONFIG.webhookUrl`.
-- Die **Feldnamen**, die per `FormData` an make.com gehen (siehe Kapitel 5). Neue Felder darfst du ergänzen; bestehende Namen bleiben.
-- Das Format: `multipart/form-data`, Dateien als `datei_1` bis `datei_5`, dazu `dateien_anzahl` als Zahl. Das make.com-Szenario zählt die Dateien über `dateien_anzahl`.
-- Die **Obergrenze von 4,5 MB** für alle Dateien zusammen. make.com nimmt pro Aufruf höchstens 5 MB an.
-- Die **Texte aus der Ausschreibung** (Kapitel 3) bleiben im Wortlaut. Neu formulieren darfst du nur deine eigenen Mikrotexte (Hinweise, Fehlermeldungen, Schrittüberschriften).
+1. **Texte.** Lies jeden Satz in Kapitel 3. Was ist zu brav, zu glatt oder klingt nach KI? Typische KI-Muster vermeiden: Dreierketten („klar, direkt, wirksam“), „Stell dir vor …“, „nicht nur …, sondern …“, Gedankenstriche als Stilmittel, Floskeln. Mach konkrete Gegenvorschläge mit Witz und in der Sprache von Bankern und Vertrieblern.
+2. **Bewerbungsablauf.** Ist der Dialog im Formular (Kapitel 4) wirklich so einfach wie möglich, vor allem am Handy aus der Instagram- oder LinkedIn-App? Wo hakt es, wo fehlt Feedback, wo gibt es unnötige Klicks?
+3. **Marke.** Passt die Seite zu tripleatrainer.de (Foto, Farben, Schrift)? Wirkt sie wie eine Unterseite davon?
+4. **Fachliche Richtigkeit.** Stimmt jede Aussage über TripleA? Was nicht belegt ist, kommt auf die Liste „bitte bestätigen“ (siehe Kapitel 9).
+5. **Qualität.** Barrierefreiheit (Tastatur, Fokus, Kontraste, reduzierte Bewegung), Ladezeit, Darstellung von 320 bis 1920 Pixel Breite, Datenschutz.
 
 **Was du lieferst**
 
-- Die komplette neue `index.html` als eine Datei, dazu geänderte oder neue Dateien in `assets/`.
-- Eine kurze Liste: was geändert wurde und warum.
-- Die Pfade der Assets bleiben relativ (`assets/...`), damit die Seite auf GitHub Pages läuft.
+- Eine priorisierte Liste: was du ändern würdest, warum, und den konkreten neuen Text oder Code.
+- Für jeden Abschnitt mindestens eine Textalternative, die mutiger ist als die jetzige.
+- Wenn du Code änderst: die komplette `index.html` und geänderte Dateien in `assets/`. Pfade relativ lassen (`assets/...`).
+
+**Was du nicht ändern darfst** (sonst kommen keine Bewerbungen mehr an)
+
+- Die Zieladresse für das Absenden in `CONFIG.webhookUrl`. Gib sie auch nirgends wieder.
+- Die Feldnamen und Werte, die an make.com gehen (Kapitel 6). Neue Felder darfst du ergänzen.
+- `multipart/form-data`, Dateien als `datei_1` bis `datei_5`, `dateien_anzahl` als Zahl, höchstens 4,5 MB zusammen.
+- Die Erfolgsprüfung: Die Seite zeigt „Bewerbung ist da“ nur, wenn make.com mit `{"ok":true,"id":"<bewerbung_id>"}` antwortet.
 
 ---
 
-## 2  Was es gibt und wo es liegt
+## 2  Wo alles liegt
 
 | Was | Wo |
 |---|---|
-| Live-Seite (Vorschau und Betrieb) | https://wertschafter.de/triplea-bewerbung/ |
-| Öffentlicher Link (nach Weiterleitung) | https://tripleatrainer.de/bewerbungen → leitet auf die Live-Seite weiter |
-| Quellcode | GitHub: https://github.com/wertschafter/triplea-bewerbung (Branch `main`, GitHub Pages aus dem Hauptordner) |
+| Vorschau (aktuelle Fassung) | https://wertschafter.de/triplea-bewerbung/ |
+| Ziel-Adresse nach Freigabe | https://tripleatrainer.de/bewerbungen/ (Admin der Website legt die Dateien dort ab) |
+| Quellcode | GitHub `wertschafter/triplea-bewerbung`, Branch `main`, GitHub Pages aus dem Hauptordner |
 | Seite | `index.html`: HTML, CSS und JavaScript in einer Datei, ohne Build-Schritt |
-| Schriften und Bilder | `assets/fonts/` (Barlow Semi Condensed, OFL-Lizenz), `assets/img/` (Logos, Bildbalken, Vorschaubild für Social Media, App-Symbol) |
+| Schrift | `assets/fonts/` Roboto Condensed 300/400/500/700, selbst gehostet (OFL), wie auf tripleatrainer.de |
+| Bilder | `assets/img/hero.jpg` (Foto von tripleatrainer.de, dort bereits blau eingefärbt), `logo-white-300.png`, `logo-color-300.png`, `og-image.jpg` (Vorschaubild für Social Media), Favicons |
 | Mailvorlagen (Kopie) | `mails/`. Aktiv sind die Fassungen im make.com-Szenario. |
-| make.com-Szenario | „TripleA · Bewerberseite Vertriebstrainer“, ID 9277640, Team „My Team“, Zone eu1 |
-| Ablage der Bewerbungen (geplant) | SharePoint „Trainertausch“ › Freigegebene Dokumente › Officetausch › Trainer › Ausschreibungen › Eingang Bewerbungen |
-| Ausschreibung, Funnel, Post-Texte | SharePoint › Officetausch › Trainer › Ausschreibungen (`261216_TripleA_Ausschreibung_Vertriebstrainer.docx`, `261216_Recruiting_Funnel_und_Redaktionsplan_Kennenlerntag.docx`) |
+| Ausschreibung und Funnel | SharePoint › Officetausch › Trainer › Ausschreibungen |
 
 ---
 
-## 3  Inhalt und Sprache
+## 3  Aufbau und Texte, Abschnitt für Abschnitt
 
-**Zielgruppe:** Menschen mit Erfahrung im Finanzwesen, in der Beratung oder im Vertrieb. Gesucht werden freiberufliche Vertriebstrainer (m/w/d) für Banken und Sparkassen, bundesweit.
+**Kopfzeile** (weiß auf Foto, beim Scrollen dunkelblau): Logo weiß · „Das ist für dich drin“ · „Dein Weg“ · „tripleatrainer.de ↗“ · Knopf „Jetzt bewerben“ (orange).
 
-**Ton:** Du-Form, klar, direkt, warm. Keine Floskeln.
+**Erster Bildschirm** (Foto mit dunkelblauem Schleier; links Text, rechts das Formular; am Handy Text, dann Formular)
+- Kleine Zeile: „Vertriebstrainer (m/w/d) · freiberuflich · bundesweit“
+- Überschrift: „Deine Vertriebserfahrung liegt auf dem Sparbuch?“ / orange: „Zeit, sie anzulegen.“
+- „Als Vertriebstrainer bei TripleA bringst du Beratern in Banken und Sparkassen bei, was du draußen gelernt hast.“
+- „Unser Credo: **mach’s vor, mach’s mit, mach’s besser.** Du stehst nicht nur vorn im Seminarraum, du sitzt auch mit im echten Kundengespräch und siehst, was aus deinem Training wird.“
+- Häkchen: „In zwei Minuten beworben, ohne Anschreiben“ · „Lebenslauf oder LinkedIn-Profil genügt“ · „Steffi meldet sich persönlich bei dir“
+- Karte Kennenlerntag mit Countdown (verschwindet nach dem Termin automatisch)
+- Link „Erst mal schauen, wer wir sind ↓“
 
-**Verbindliche Sprachregeln**
-- **Niemals gendern.** Also „Berater“, „Trainer“, „Mitarbeiter“, „Teilnehmer“. Kein Sternchen, kein Doppelpunkt, keine Paarformen, keine Partizipien wie „Mitarbeitende“. „(m/w/d)“ steht nur dort, wo die Stelle genannt wird.
-- Schreibweise: **TripleA Trainer®**, ohne Leerzeichen zwischen „Triple“ und „A“. Ausnahme ist der Satz aus der Ausschreibung: „Vier Gründe, mit Triple A Group vor die Gruppe zu treten.“
-- Nicht verwenden: „jederzeit“ (als Versprechen von Verfügbarkeit), „begrüßen zu dürfen“, „wir möchten“, „uns ist wichtig“.
-- „Abnahmegarantie“ steht bewusst **nicht** auf der Seite, bis geklärt ist, ob sie im Trainervertrag steht. Im Schritt „Dein Einsatz“ heißt es daher nur „Planbarkeit für dich.“
-- Kontakt: Steffi Leonhardt, Büronummer +49 6841 187 347-0, office@tripleatrainer.de. Keine Handynummer.
+**Zahlen** (weiß; die Zahlen zählen beim Erscheinen hoch)
+- „Das sind wir“ · „Unsere Bilanz.“ / orange: „Testiert von 63.958 Teilnehmern.“
+- 117 „Banken und Sparkassen, die mit uns arbeiten“ · 9.338 „Kundengespräche, bei denen wir live mit am Tisch saßen“ · 8.450 „Workshops und Trainings“ · 63.958 „Teilnehmer in unseren Qualifizierungen“
+- Quelle: Kennzahlen auf tripleatrainer.de (Startseite, „Das sind wir“).
 
-**Texte im Wortlaut der Ausschreibung (nicht umformulieren)**
-- Überschrift: „Vertrieb kannst du. Jetzt bring es anderen bei.“
-- „Freiberufliche Vertriebstrainer (m/w/d) für Banken und Sparkassen. Bundesweit.“
-- „Du kennst den Moment, wenn ein Kunde wirklich zuhört, und weißt, welche Frage an welcher Stelle ein Gespräch dreht. Stell dir vor, ein ganzer Raum voller Berater kann das auch … Dank dir.“
-- „Starten mit TripleA geht nur mit: Erfahrung im Finanzwesen, in der Beratung oder im Vertrieb. Ob du schon trainierst oder noch selbst beim Kunden sitzt: Beides passt.“
-- Vier Gründe 01 bis 04, „Dein Weg“ mit vier Schritten (Was / Wie / Warum), „Passt das zu dir?“ mit zwei Listen, Schlusssatz „Schieb deine Karriere nicht auf die lange Bank. Willkommen bei der Trainerbank.“ Alles steht so in der aktuellen `index.html`.
+**Warum TripleA?** (Sand; vier Karten mit Symbol)
+- „Das ist für dich drin“ · „Warum TripleA? Weil ein Seminarraum mehr kann als Folien.“
+- „Bühne statt Bürostuhl.“ Du stehst vor Beratern, Führungskräften und ganzen Teams in Banken und Sparkassen. Jede Woche ein anderes Haus, jeder Raum ein neues Publikum.
+- „Du siehst, was du bewirkst.“ Beim Training on the Job sitzt du mit im echten Kundengespräch. Du erlebst live, wie aus deinem Training ein Abschluss wird.
+- „Eine Methode, die man nicht googeln kann.“ Dynamische Kommunikation, Tiefenhören, konzediertes Territorium. Wissenschaftlich begleitet von Sprachwissenschaftler Prof. Dr. Hartwig Eckert. Was dahintersteckt, erfährst du nur bei uns.
+- „Planbar statt Projektlotterie.“ Unsere Projekte laufen 6 bis 18 Monate. Du weißt früh, wann du wo trainierst, und kannst dein Jahr danach bauen.
 
-**Kennenlerntag:** Samstag, 30.01.2027, 10 bis 16 Uhr, TripleA Zentrale, Sieberstraße 2, 66424 Homburg. Im Skript unter `CONFIG.event` hinterlegt. Hinweis, Frage und Countdown verschwinden nach dem Termin automatisch.
+**So arbeiten wir zusammen** (dunkelblau; sechs Kacheln)
+- „Du trainierst.“ / orange: „Den Rest erledigen wir.“
+- „Ein Projektleiter, ein Draht“: Jedes Projekt hat einen Projektleiter, der steuert und die Abstimmung mit der Sparkasse hält. Du hast einen Ansprechpartner, nicht zehn.
+- „Unterlagen kommen gedruckt“: Das Office druckt die Teilnehmerunterlagen und schickt sie an die Sparkasse. Du kümmerst dich um das Training, nicht um den Kopierer.
+- „Alles an einem Ort“: Termine, Status und Unterlagen findest du im Planungstool. Kein Suchen im Postfach, kein Mail-Pingpong.
+- „Briefing vor jedem Projekt“: Im Trainerbriefing erfährst du, was das Haus bewegt, was die Ziele sind und was in den nächsten Modulen kommt.
+- „Ein Team im Rücken“: Über 20 Trainer, Coaches, Psychologen und Wissenschaftler. Ehrliches Feedback und fachlicher Austausch statt Einzelkämpfertum.
+- „Transfer, der hält“: Training on the Job, digitale Begleitung und KI-Coach sorgen dafür, dass das Gelernte auch drei Monate später noch im Gespräch steckt.
+
+**Dein Weg** (weiß; aus der Ausschreibung)
+- „Vom Kennenlernen bis in die Champions League.“ Vier Schritte mit Was / Wie / Warum: Kennenlerntag · Hospitation · Trainerakademie (BDVT-Audit und TripleA-Zertifizierung) · Dein Einsatz (Projekte über 6 bis 18 Monate, „Planbarkeit für dich.“)
+
+**Passt das zu dir?** (Sand; aus der Ausschreibung)
+- Kasten „Deine Eintrittskarte: Erfahrung im Finanzwesen, in der Beratung oder im Vertrieb. Ob du schon trainierst oder noch selbst beim Kunden sitzt: Beides passt.“
+- „TripleA ist deine Zukunft, wenn du …“ (5 Punkte) und „Unsere Kunden wollen keine Trainer, die …“ (Folien vorlesen, alles besser wissen, KI-Konzepte als ihre eigenen verkaufen, unsere Erfolgsstandards ignorieren, beim Applaus schon im Auto sitzen …)
+- „Das bist du?“ + Knopf „Jetzt bewerben“
+
+**Abschluss** (dunkelblau): „Schieb deine Karriere nicht auf die lange Bank.“ / orange: „Willkommen bei der Trainerbank.“ · Kontaktkarte Steffi Leonhardt (Büro +49 6841 187 347-0, office@tripleatrainer.de, Website, LinkedIn).
+
+**Fußzeile:** TripleA Trainer® GmbH · Sieberstraße 2 · 66424 Homburg · Impressum · Datenschutz.
 
 ---
 
-## 4  Gestaltung (TripleA Corporate Design)
+## 4  Das Formular als Dialog
 
-| Farbe | Hex | Einsatz |
-|---|---|---|
-| Dunkelblau | `#283B65` | Überschriften, Flächen, Formularkopf, Buttons |
-| Mittelblau | `#6377A2` | zweite Ebene, Symbole, Hinweise |
-| Royalblau | `#273583` | sparsam: Fokus, „blauer Faden“, Logo-Blau |
-| Terrakotta | `#CB6E58` | Signalfarbe: Absenden, erledigte Schritte, Fehler |
-| Warmgrau | `#AFA69A` | Nebeninfos |
-| Hellgrau | `#CAC4BC` | ruhige Flächen |
-| Sand | `#F3EFEC` / `#E8E4DF` | Hintergrund |
+Oben rechts in der Karte „Bewerbung in 2 Minuten“, mit Fortschrittsbalken und „Noch X Schritte bis zu deiner Bewerbung“. Ein Schritt pro Bildschirm:
 
-- **Schrift:** Arial Nova Cond Light (TripleA-Hausschrift; wo installiert, wird sie genutzt). Als Ersatz ist **Barlow Semi Condensed** aus `assets/fonts/` eingebunden. Keine Schriften von Google laden (Datenschutz).
-- **Logo:** `assets/img/logo-color-300.png` auf hellem Grund, `logo-white-300.png` auf dunklem Grund. Immer transparent, nie auf weißem Kasten.
-- **Bildwelt:** Trainingsfoto in drei schrägen Balken nach der Form des Logos (`bar1–3.webp`). Sie fahren beim Laden einzeln ein. Die Balken liegen **nie hinter Text**: Auf Bildschirmen unter 1100 Pixel Breite sind sie ausgeblendet.
-- **Leitmotiv „blauer Faden“:** Fortschrittslinie oben beim Scrollen, Linie unter dem aktiven Feld, Fortschritt im Formular.
+1. „Wo stehst du heute?“ (Pflicht): Berater in Bank oder Sparkasse · Führungskraft im Vertrieb · Trainer oder Coach · Vertrieb oder Beratung, andere Branche
+2. „Wie viele Jahre Erfahrung bringst du mit?“ (Pflicht): unter 3 Jahre · 3 bis 5 Jahre · 6 bis 10 Jahre · über 10 Jahre
+3. „Hast du schon einmal trainiert?“ (optional, „Überspringen“): Ja, regelmäßig · Ab und zu · Noch nicht, das will ich lernen
+4. Kennenlerntag (optional, nur bis zum Termin): Ja, ich bin dabei · Noch offen · Kann nicht, lieber ein anderer Termin
+5. „Wie erreichen wir dich?“: Vorname*, Nachname*, E-Mail*, Telefon*, Ort, LinkedIn-Profil
+6. „Lebenslauf rein, fertig.“: Upload (PDF, Word, JPG, PNG; max. 5 Dateien, zusammen 4,5 MB; Fotos werden im Browser verkleinert; HEIC wird mit Hinweis abgelehnt), „Was reizt dich am Trainerjob?“ (optional), „Wie hast du von uns erfahren?“, „Kurz geprüft“ mit „ändern“, Datenschutz*, Talentpool 12 Monate (optional), Absenden
+
+**Verhalten**
+- Antwort antippen genügt: Nach knapp einer halben Sekunde kommt automatisch der nächste Schritt. Kein extra „Weiter“.
+- Über dem nächsten Schritt erscheint eine kurze, witzige Rückmeldung zur Antwort (Sprechblase mit dem TripleA-Zeichen), z. B. „Wer Staubsauger verkaufen kann, kann auch Depots erklären. Den Bankteil bringen wir dir bei.“ Alle Rückmeldungen stehen im Skript im Objekt `REACT`.
+- Tastatur: Pfeiltasten wählen, Enter oder Leertaste bestätigt.
+- Pflicht ist entweder eine Datei oder das LinkedIn-Profil.
+- Entwurf bleibt 3 Tage im Browser gespeichert (ohne Dateien). Wer zurückkommt, landet beim ersten offenen Schritt, mit „Neu beginnen“.
+- Herkunft wird erkannt (`?src=li|ig|tt|fb|xing|web|empfehlung`, `utm_*`, In-App-Browser, Referrer) und als Begrüßung gezeigt. Persönliche Daten werden nie über Links vorausgefüllt.
+- Spamschutz: verstecktes Feld `firma_website` und mindestens 4 Sekunden auf der Seite.
+- Die Bewerbungsnummer bleibt bei einem erneuten Versuch gleich, damit make.com Dubletten erkennt.
 
 ---
 
-## 5  Technik der Seite
+## 5  Gestaltung
 
-**Aufbau `index.html`:** Kopfzeile → erster Bildschirm (links Botschaft, rechts Formularkarte; am Handy Überschrift → Formular → Text) → Voraussetzung → Vier Gründe → Dein Weg → Passt das zu dir? → Abschluss mit Kontakt → Fußzeile.
+- **Look wie tripleatrainer.de:** Foto mit dunkelblauem Schleier, weißes Logo, Akzentfarbe Orange.
+- **Farben:** Dunkelblau `#283B65` und `#1F2D55`, Orange `#FF7132` (wie die Website; dunkler für Hover `#E85D1F`, für kleine Schrift auf Weiß `#C24A14`), Mittelblau `#5A6E9A`, Royalblau `#283583`, Sand `#F3EFEC`.
+- **Schrift:** Roboto Condensed, wie auf tripleatrainer.de. Keine Schriften von Google-Servern laden.
+- Klick-Effekte: Knöpfe federn beim Drücken, Antworten heben sich beim Überfahren, Häkchen zeichnet sich beim Auswählen.
 
-**Formular in drei Schritten**
-1. Kontakt: Vorname*, Nachname*, E-Mail*, Telefon*, Ort (optional), LinkedIn-Profil (optional)
-2. Erfahrung: „Wo stehst du heute?“*, „Jahre Erfahrung“*, „Hast du schon trainiert?“ (optional), „Kennenlerntag“ (optional, nur bis zum Termin), Motivation (optional, max. 800 Zeichen)
-3. Unterlagen: Upload (PDF, Word, JPG, PNG; max. 5 Dateien; zusammen max. 4,5 MB; Fotos werden im Browser auf 2000 Pixel und JPEG verkleinert). Pflicht ist **entweder** eine Datei **oder** das LinkedIn-Profil. Dazu „Wie hast du von uns erfahren?“ (optional), Kurz-Zusammenfassung mit „ändern“, Datenschutz* und Talentpool 12 Monate (optional).
+---
 
-**Komfort-Funktionen**
-- Herkunft wird erkannt: `?src=li|ig|tt|fb|xing|web|empfehlung` oder `utm_source`. Außerdem werden die In-App-Browser von Instagram, LinkedIn, Facebook und TikTok sowie der Referrer ausgewertet. Die Quelle wird vorbelegt und der Besucher persönlich begrüßt.
-- Persönliche Links füllen das Formular vor: `?vorname=Anna&nachname=…&email=…&telefon=…&ort=…&linkedin=…`
-- Entwurf wird 14 Tage im Browser gespeichert (`localStorage`, ohne Dateien), mit „Neu beginnen“.
-- `autocomplete`-Attribute, damit Handys Name, Mail und Telefon mit einem Tippen ausfüllen.
-- Spamschutz: verstecktes Feld `firma_website` und eine Mindestzeit von 4 Sekunden.
-- Vorschau-Schutz: Lokal (`file:`) oder in Claude-Vorschauen wird nichts versendet.
+## 6  Daten an make.com (nicht ändern)
 
-**Daten an make.com** (`POST` an `CONFIG.webhookUrl`, `multipart/form-data`). Diese Namen nicht ändern:
+`POST`, `multipart/form-data`:
 
 | Feld | Inhalt |
 |---|---|
-| `bewerbung_id` | z. B. `BW-261218-K7QF` (wird auch dem Bewerber angezeigt) |
-| `eingang` / `eingang_text` | ISO-Zeit / „18.12.2026, 14:15 Uhr“ (Berliner Zeit) |
-| `ordner_name` | `JJMMTT_Nachname_Vorname_XXXX` (für die SharePoint-Ablage) |
+| `bewerbung_id` | `BW-JJMMTT-XXXX` |
+| `eingang`, `eingang_text` | ISO-Zeit / „18.12.2026, 14:15 Uhr“ |
+| `ordner_name` | `JJMMTT_Nachname_Vorname_XXXX` |
 | `vorname`, `nachname`, `name`, `email`, `telefon`, `plz_ort`, `linkedin_profil` | Kontakt |
-| `rolle`, `erfahrung_jahre`, `trainererfahrung`, `kennenlerntag`, `kennenlerntag_termin`, `motivation` | Erfahrung |
+| `rolle`, `erfahrung_jahre`, `trainererfahrung`, `kennenlerntag`, `kennenlerntag_termin`, `motivation` | Antworten |
 | `quelle`, `quelle_erkannt`, `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `seite`, `geraet` | Herkunft |
 | `talentpool`, `datenschutz` | „ja“ / „nein“ |
-| `dateien_anzahl`, `dateien_namen` | Anzahl als Zahl, Namen mit Komma getrennt |
-| `datei_1` … `datei_5` | die Dateien (lückenlos ab 1) |
-
-Antwort von make.com: `200 {"ok":true}`. CORS ist offen. Bei Fehler zeigt die Seite einen Hinweis mit der Mailadresse office@tripleatrainer.de als Ausweg.
+| `dateien_anzahl`, `dateien_namen`, `datei_1` … `datei_5` | Unterlagen |
 
 ---
 
-## 6  Das make.com-Szenario
+## 7  Das make.com-Szenario
 
-„TripleA · Bewerberseite Vertriebstrainer“ (ID 9277640), aktiv, startet sofort bei jeder Bewerbung:
+„TripleA · Bewerberseite Vertriebstrainer“, aktiv, startet sofort:
 
-1. **Webhook** nimmt die Bewerbung an.
-2. **Antwort an die Seite** `{"ok":true}`.
-3. **Bestätigung an den Bewerber**: HTML-Mail von office@tripleatrainer.de, Antworten gehen an office@.
-4. **Dateien durchzählen** (Repeater 1 bis `dateien_anzahl` + 1).
-5. **Dateien als Anhänge sammeln** (Aggregator, Filter `i ≤ dateien_anzahl`).
-6. **Empfänger Office** (Iterator über steffi.leonhardt@ und josephine.garschke@tripleatrainer.de).
-7. **Info ans Office**: je eine eigene Mail an Steffi und an Josephine, mit hoher Wichtigkeit. Antworten gehen direkt an den Bewerber. Die Mail enthält „Auf einen Blick“, Buttons „Anrufen“ und „Antworten“, Kontakt, Erfahrung, Motivation, Herkunft, Talentpool und Bewerbungsnummer. Die Unterlagen hängen an.
+1. Webhook nimmt die Bewerbung an.
+2. **Prüfung:** Nur gültige Bewerbungen gehen weiter (Datenschutz bestätigt, Spamfeld leer, Name, gültige Mail, Telefon, Bewerbungsnummer im richtigen Format).
+3. **Schon da?** Abgleich der Bewerbungsnummer im Datenspeicher „TripleA Bewerbungen (Bewerberseite)“.
+   - Ja: Antwort `{"ok":true,"id":…,"wiederholung":true}`, keine Mails.
+   - Nein: Bewerbung dauerhaft speichern, dann weiter.
+4. Bestätigungsmail an den Bewerber (HTML, von office@tripleatrainer.de).
+5. Dateien als Anhänge sammeln.
+6. Je eine eigene Mail an Steffi Leonhardt und Josephine Garschke, mit „Auf einen Blick“, allen Angaben und den Unterlagen im Anhang.
+7. **Erst dann** Antwort an die Seite `{"ok":true,"id":…}`.
 
-**Jede Bewerbung löst also drei Mails aus.** Die Mails nutzen die Verbindung „F03“ und gehen als office@tripleatrainer.de raus.
-
-**Nächster Ausbau (vorbereitet, wartet auf Freigabe):** Die Unterlagen kommen nach SharePoint (Eingang Bewerbungen › `ordner_name`), und die Office-Mail bekommt statt Anhängen den Button „Unterlagen öffnen“ mit Link und Pfad direkt zum Ordner. Die Vorlage dafür liegt in `mails/mail_2_info_office_sharepoint.html`, Platzhalter `[[ORDNER_LINK]]`. Dafür muss die Microsoft-365-Verwaltung der App „Make“ den SharePoint-Zugriff freigeben (Administratorzustimmung).
-
----
-
-## 7  So testest du
-
-1. Seite öffnen (am Handy und am Rechner), drei Schritte durchklicken, Fehler provozieren (leere Pflichtfelder, falsche Mail).
-2. Eine echte Testbewerbung mit Namen „TEST … (bitte ignorieren)“ abschicken. Dabei gehen echte Mails an die eigene Adresse sowie an Steffi und Josephine.
-3. In make.com unter Verlauf prüfen: grün, acht Operationen.
+Schlägt ein Mailversand fehl, versucht make.com es automatisch noch dreimal im Abstand von 15 Minuten. Getestet am 18.12.2026: neue Bewerbung (3 Mails, Antwort ok), Wiederholung (keine Mails, Antwort ok), ungültige Daten (nichts passiert, die Seite zeigt den Fehlerhinweis).
 
 ---
 
-## 8  Offen
+## 8  Sprachregeln (verbindlich)
 
-- Administratorzustimmung für SharePoint in make.com, danach Umstellung auf Ordner-Link (macht AVA)
-- Weiterleitung tripleatrainer.de/bewerbungen auf die Live-Seite, inklusive der Parameter `?src=…`
-- Datenschutzhinweise auf tripleatrainer.de/datenschutz: Bewerberdaten, make.com, Speicherung im Talentpool
-- Abnahmegarantie im Trainervertrag klären
+- **Niemals gendern:** „Berater“, „Trainer“, „Teilnehmer“. Kein Sternchen, kein Doppelpunkt, keine Paarformen, keine Partizipien wie „Mitarbeitende“. „(m/w/d)“ nur bei der Stellenbezeichnung.
+- Bewerber im **Du**.
+- Schreibweise **TripleA Trainer®** ohne Leerzeichen.
+- Nicht verwenden: „jederzeit“ (als Versprechen), „begrüßen zu dürfen“, „wir möchten“, „wir haben“, „uns ist wichtig“.
+- Keine Versprechen, die TripleA nicht halten kann (z. B. Antwortzeiten, Verdienst, Abnahmegarantie).
+
+---
+
+## 9  Bitte bestätigen (vor dem Livegang)
+
+- Zahlen 117 / 9.338 / 8.450 / 63.958: übernommen von tripleatrainer.de. Sind sie aktuell?
+- „Über 20 Trainer, Coaches, Psychologen und Wissenschaftler“ (abgeleitet aus der Teamseite auf tripleatrainer.de/unternehmen).
+- Nennung von Prof. Dr. Hartwig Eckert als wissenschaftliche Begleitung der Methode.
+- „Das Office druckt die Teilnehmerunterlagen und schickt sie an die Sparkasse“, „Planungstool“, „Trainerbriefing“, „KI-Coach“: Darf das so nach außen?
+- Kontakt: Büronummer +49 6841 187 347-0. In der Ausschreibung steht eine Handynummer von Steffi Leonhardt. Welche soll auf die Seite?
+- „Abnahmegarantie“ steht bewusst nicht auf der Seite, bis sie im Trainervertrag geklärt ist.
+- Datenschutzhinweise auf tripleatrainer.de/datenschutz: Bewerberdaten, make.com, Talentpool.
 
 Auf eine wirkungsvolle Umsetzung.
