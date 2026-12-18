@@ -425,6 +425,124 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .ticket span{display:block;color:var(--text);font-size:17px;margin-top:2px}
 @media (max-width:1100px){.stat-grid{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.opts.two{grid-template-columns:1fr}.oc > span{min-height:52px;font-size:17px}.tiles{grid-template-columns:1fr}.stats{padding:60px 0}.stat{padding:20px 10px}.stat span{font-size:15px}.team{padding:70px 0 56px}.ticket{align-items:flex-start;font-size:17px;padding:18px}}
+/* ===== 60-Sekunden-Check ===== */
+.xp-teaser{display:inline-flex;align-items:center;gap:14px;margin-top:26px;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+.xp-teaser .pl{position:relative;flex:none;width:48px;height:48px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;transition:transform .45s var(--spring)}
+.xp-teaser .pl::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,113,50,.6);animation:pulse 2.2s ease-out infinite}
+.xp-teaser .pl svg{width:20px;height:20px;margin-left:3px}
+.xp-teaser:hover .pl{transform:scale(1.08)}.xp-teaser:active .pl{transform:scale(.92)}
+.xp-teaser b{display:block;font-family:var(--font-strong);font-weight:500;font-size:18px}
+.xp-teaser small{display:block;font-size:15px;color:#C9D1E6}
+@keyframes pulse{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.xp{padding:90px 0 100px;background:var(--sand)}
+.xp-head{max-width:760px;margin:0 auto 36px;text-align:center}
+.xp-head h2{font-size:clamp(30px,3.4vw,46px);margin-top:10px}
+.xp-head p{font-size:19px;color:var(--text);margin-top:12px}
+.stage{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:16/9;min-height:500px;border-radius:24px;overflow:hidden;color:#fff;isolation:isolate;
+  background:radial-gradient(110% 90% at 85% 10%,#33497C 0%,var(--navy) 52%,var(--deep) 100%);box-shadow:0 2px 6px rgba(40,59,101,.1),0 30px 70px rgba(40,59,101,.28)}
+.xbg{position:absolute;z-index:-1;right:-4%;top:50%;width:58%;transform:translateY(-50%);opacity:.12;pointer-events:none;transition:transform 1.4s var(--ease)}
+.xbg svg{display:block;width:100%;height:auto;fill:#fff;animation:xfloat 9s ease-in-out infinite}
+@keyframes xfloat{50%{transform:translateY(-12px) rotate(-1deg)}}
+.segs{position:absolute;left:28px;right:28px;top:22px;z-index:3;display:flex;gap:6px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.segs b{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.scene{position:absolute;inset:0;padding:70px 70px 90px;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transform:translateX(34px);
+  transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s linear .6s}
+.scene.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.scene .ln{opacity:0;transform:translateY(18px)}
+.scene.on .ln{animation:xin .7s var(--ease) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+@keyframes xin{to{opacity:1;transform:none}}
+.xk{font-family:var(--font-strong);font-weight:500;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#AEB9D6}
+.xq{font-family:var(--font-strong);font-weight:400;font-size:clamp(30px,3.7vw,48px);line-height:1.08;color:#fff;margin-top:10px;max-width:800px}
+.xq.big{font-size:clamp(38px,5vw,66px)}
+.xq em{font-style:normal;color:var(--terra)}
+.xlead{font-size:20px;color:#D5DBEA;margin-top:16px;max-width:620px}
+.xopts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;max-width:860px}
+.xo{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:0;font:inherit;font-family:var(--font-strong);font-weight:500;font-size:18px;color:#fff;
+  background:rgba(255,255,255,.07);border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);border-radius:999px;padding:14px 22px;cursor:pointer;
+  transition:transform .45s var(--spring),background .25s,color .25s,box-shadow .25s,opacity .3s,gap .3s;-webkit-tap-highlight-color:transparent}
+.xo:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.xo:active{transform:scale(.95);transition-duration:.08s}
+.xo:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.xo .ck{display:inline-grid;width:0;overflow:hidden;transition:width .3s var(--ease)}
+.xo .ck svg{width:16px;height:16px}
+.xo.sel{background:#fff;color:var(--navy);box-shadow:0 10px 26px rgba(0,0,0,.25);gap:8px}
+.xo.sel .ck{width:16px;color:var(--terra)}
+.xopts.done .xo:not(.sel){opacity:.5}
+.xreact{display:flex;gap:14px;align-items:flex-start;margin-top:26px;max-width:740px;opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+.xreact.on{opacity:1;transform:none;pointer-events:auto}
+.xreact .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--terra);display:grid;place-items:center}
+.xreact .av svg{width:24px;height:24px;fill:#fff}
+.xreact p{font-size:21px;line-height:1.4;color:#EEF1F8}
+.xnext,.xskipq,.xagain{background:none;border:0;font:inherit;font-family:var(--font-strong);font-weight:500;color:#fff;cursor:pointer;padding:6px 0;font-size:17px}
+.xnext{margin-top:8px;color:var(--terra)}
+.xskipq{position:absolute;left:70px;bottom:84px;font-size:15px;color:#AEB9D6;text-decoration:underline;text-underline-offset:4px}
+.xnext:hover,.xskipq:hover,.xagain:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.xpath{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px}
+.xpath::before,.xpath .line{content:"";position:absolute;left:22px;right:calc(25% - 22px);top:21px;height:2px;background:rgba(255,255,255,.22)}
+.xpath .line{background:var(--terra);transform-origin:0 50%;transform:scaleX(0)}
+.scene.on .xpath .line{animation:xline 3.6s .5s var(--ease) forwards}
+@keyframes xline{to{transform:scaleX(1)}}
+.xpath .st{position:relative}
+.xpath .dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);font-family:var(--font-strong);font-weight:500;font-size:18px}
+.scene.on .xpath .dot{animation:xdot .5s var(--spring) forwards;animation-delay:calc(var(--d,0) * 1ms + 200ms)}
+@keyframes xdot{to{background:var(--terra);box-shadow:0 0 0 6px rgba(255,113,50,.2)}}
+.xpath b{display:block;font-family:var(--font-strong);font-weight:500;font-size:20px;margin-top:14px}
+.xpath span.s{display:block;font-size:16px;color:#C9D1E6;margin-top:2px;line-height:1.35}
+.xlist{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.xlist li{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:9px 16px;font-size:17px}
+.xlist svg{width:15px;height:15px;color:var(--terra)}
+.xcta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.xcta .btn{font-size:19px;padding:16px 30px}
+.xstart{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+.xstart.gone{opacity:0;visibility:hidden}
+.xplay{position:relative;width:104px;height:104px;border-radius:50%;border:0;background:var(--terra);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.35);transition:transform .45s var(--spring),background .2s}
+.xplay::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(255,113,50,.55);animation:pulse 2.2s ease-out infinite}
+.xplay:hover{transform:scale(1.07);background:var(--terra-d)}.xplay:active{transform:scale(.93)}
+.xplay:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.xplay svg{width:40px;height:40px;margin-left:6px}
+.xs-t{font-family:var(--font-strong);font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.08;margin-top:34px}
+.xs-t span{display:block;font-family:var(--font);font-weight:300;font-size:21px;color:#D5DBEA;margin-top:10px}
+.xs-m{font-size:15px;color:#AEB9D6;margin-top:16px;letter-spacing:.04em}
+.xctrl{position:absolute;left:24px;right:28px;bottom:20px;z-index:3;display:flex;align-items:center;gap:8px}
+.xctrl button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#xback,#xpause{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;transition:background .2s,transform .4s var(--spring)}
+#xback:hover,#xpause:hover{background:rgba(255,255,255,.22)}#xback:active,#xpause:active{transform:scale(.9)}
+#xback[disabled]{opacity:.35;cursor:default}
+#xback svg,#xpause svg{width:18px;height:18px}
+#xpause .i-play{display:none}#xpause.paused .i-play{display:block}#xpause.paused .i-pause{display:none}
+.xskip{margin-left:auto;background:none;font:inherit;font-family:var(--font-strong);font-weight:500;font-size:17px;color:#fff;padding:8px 4px;opacity:.9}
+.xskip:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1100px){
+  .stage{aspect-ratio:auto;min-height:560px}
+}
+@media (max-width:760px){
+  .xp{padding:64px 0 70px}
+  .xp-head{margin-bottom:24px}
+  .xp-head p{font-size:17px}
+  .stage{min-height:640px;border-radius:18px}
+  .xbg{width:120%;right:-55%;top:62%;opacity:.08}
+  .segs{left:18px;right:18px;top:16px}
+  .scene{padding:58px 20px 92px;justify-content:flex-start}
+  .xq{font-size:29px}.xq.big{font-size:38px}
+  .xlead{font-size:17px}
+  .xopts{flex-direction:column;align-items:stretch;gap:10px;margin-top:22px}
+  .xo{font-size:17px;padding:13px 18px}
+  .xreact{margin-top:20px}
+  .xreact p{font-size:18px}
+  .xreact .av{width:36px;height:36px}.xreact .av svg{width:20px;height:20px}
+  .xskipq{left:20px;bottom:80px}
+  .xpath{grid-template-columns:1fr;gap:14px;margin-top:24px}
+  .xpath::before,.xpath .line{display:none}
+  .xpath .st{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center}
+  .xpath b{margin-top:0;font-size:18px}.xpath span.s{font-size:15px}
+  .xcta{flex-direction:column;align-items:stretch;gap:10px}
+  .xctrl{left:16px;right:16px;bottom:16px}
+  .xskip{font-size:16px}
+  .xs-t span{font-size:18px}
+  .xp-teaser{margin-top:22px}
+}
+
 .mcta{display:none}
 .js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js [data-reveal].in{opacity:1;transform:none}
@@ -526,6 +644,7 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
         <div class="cal" aria-hidden="true"><div><b>30</b><small>Jan</small></div></div>
         <div><strong id="eventDate"></strong><span id="eventPlace"></span> <span class="days" id="eventDays"></span></div>
       </div>
+      <a class="xp-teaser" id="xpTeaser" href="#check" hidden><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span><b>Erst mal reinschauen?</b><small>Dein Weg zu TripleA in 60 Sekunden, mit 4 Klicks</small></span></a>
       <div><a class="more-link" href="#zahlen">Erst mal schauen, wer wir sind <span aria-hidden="true">↓</span></a></div>
     </div>
 
@@ -628,6 +747,32 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
         </div>
         <div class="helpline"><span class="av" aria-hidden="true">SL</span><span>Fragen? Steffi Leonhardt hilft dir weiter: <a href="tel:+4915115461091">0151 15461091</a></span></div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 60-Sekunden-Check: interaktiv, füllt das Formular vor ===== -->
+<section class="xp" id="check" aria-labelledby="xp-h" hidden>
+  <div class="wrap">
+    <div class="xp-head">
+      <div class="eyebrow">Erst mal reinschauen</div>
+      <h2 id="xp-h">Passt das zu dir? Finde es in 60&nbsp;Sekunden heraus.</h2>
+      <p>Klick dich durch. Deine Antworten landen direkt in deiner Bewerbung.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="xbg" aria-hidden="true"><svg viewBox="35 0 720 735"><polygon class="p1" points="141,341 39,456 165,675 321,675"/><polygon class="p2" points="239,62 135,174 431,729 598,732"/><polygon class="p3" points="450,1 353,111 592,563 749,564"/></svg></div>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+      <div class="scenes" id="scenes" aria-live="polite"></div>
+      <div class="xstart" id="xstart">
+        <button type="button" class="xplay" id="xplay" aria-label="Check starten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+        <p class="xs-t">Vertrieb kannst du.<span>Schau, wie dein Weg zu TripleA aussieht.</span></p>
+        <p class="xs-m">ca. 60 Sekunden · ohne Ton · 4 Klicks</p>
+      </div>
+      <div class="xctrl" id="xctrl" hidden>
+        <button type="button" id="xback" aria-label="Eine Szene zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="xpause" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="xskip" data-xgo>Direkt zum Formular <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </div>
@@ -1077,6 +1222,141 @@ else if (draft && applyData(draft) >= 2) {
 progress();
 if (source && !val("quelle")) $("#quelle").value = source;
 if (source) { $("#hello").textContent = `Schön, dass du über ${source} da bist.`; $("#hello").classList.add("on"); }
+
+/* ---------- 60-Sekunden-Check: interaktiv, füllt das Formular vor ---------- */
+const xp = $("#check");
+if (xp) {
+  xp.hidden = false; $("#xpTeaser").hidden = false;
+  const MARK = '<svg viewBox="35 0 720 735" aria-hidden="true"><polygon points="141,341 39,456 165,675 321,675"/><polygon points="239,62 135,174 431,729 598,732"/><polygon points="450,1 353,111 592,563 749,564"/></svg>';
+  const CK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.2 4.7-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const stage = $("#stage"), segs = $("#segs"), scenesEl = $("#scenes"), xstart = $("#xstart"), ctrl = $("#xctrl"), xbg = $(".xbg", stage), pauseBtn = $("#xpause"), backBtn = $("#xback");
+  const REACT_MS = 2600, picks = {};
+  const Q = [
+    { q: "rolle", t: "Wo stehst du heute?", o: [["Berater in Bank oder Sparkasse", "Berater in Bank oder Sparkasse"], ["Führungskraft im Vertrieb", "Führungskraft im Vertrieb"], ["Trainer oder Coach", "Trainer oder Coach"], ["Vertrieb oder Beratung in einer anderen Branche", "Vertrieb oder Beratung, andere Branche"]],
+      r: { "Berater in Bank oder Sparkasse": "Stark. Du kennst die Gespräche, um die es geht. Genau das macht dich vor Beratern glaubwürdig.",
+           "Führungskraft im Vertrieb": "Stark. Du weißt, wie man Menschen im Vertrieb weiterbringt. Das nimmst du direkt mit in den Seminarraum.",
+           "Trainer oder Coach": "Stark. Du stehst schon vorn. Bei uns kommt eine Methode dazu, die Gespräche messbar dreht.",
+           "Vertrieb oder Beratung in einer anderen Branche": "Stark. Wer verkaufen kann, kann es auch vermitteln. Das Wissen rund um Banken und Sparkassen bekommst du bei uns." } },
+    { q: "erfahrung_jahre", t: "Wie viele Jahre Erfahrung bringst du mit?", sub: "Im Finanzwesen, in der Beratung oder im Vertrieb.", o: [["unter 3 Jahre", "unter 3 Jahre"], ["3 bis 5 Jahre", "3 bis 5 Jahre"], ["6 bis 10 Jahre", "6 bis 10 Jahre"], ["über 10 Jahre", "über 10 Jahre"]],
+      r: { "unter 3 Jahre": "Entscheidend ist, dass du Vertrieb wirklich gelebt hast. Alles Weitere klären wir beim Kennenlernen.",
+           "3 bis 5 Jahre": "Gute Basis. Du hast genug Gespräche geführt, um zu wissen, was wirkt.",
+           "6 bis 10 Jahre": "Eine Menge Praxis. Genau die gibt deinen Trainings Gewicht.",
+           "über 10 Jahre": "Mehr als zehn Jahre Praxis. Davon profitiert jeder Berater in deinem Training." } },
+    { q: "trainererfahrung", t: "Hast du schon einmal trainiert?", o: [["Ja, regelmäßig", "Ja, regelmäßig"], ["Ab und zu", "Ab und zu"], ["Noch nicht, das will ich lernen", "Noch nicht, das will ich lernen"]],
+      r: { "Ja, regelmäßig": "Dann bringst du Bühnenerfahrung mit. Wir geben dir die TripleA-Methode dazu.",
+           "Ab und zu": "Gut. In der Trainerakademie wird aus ab und zu echte Routine.",
+           "Noch nicht, das will ich lernen": "Kein Problem. Du hospitierst erst bei erfahrenen Trainern und lernst in der Trainerakademie, dein Können weiterzugeben." } }
+  ];
+  if (eventActive) Q.push({ q: "kennenlerntag", t: `Kennenlerntag am ${ev.label} in Homburg. Bist du dabei?`, sub: `${ev.time} in der TripleA Zentrale. Ein Tag, an dem du uns und unsere Methode erlebst.`,
+    o: [["Ja, ich bin dabei", "Ja, ich bin dabei"], ["Noch offen", "Noch offen"], ["Kann nicht, gern ein anderer Weg zum Kennenlernen", "Kann nicht, gern anders"]],
+    r: { "Ja, ich bin dabei": "Wir freuen uns auf dich. Alle Details bekommst du mit unserer Rückmeldung.",
+         "Noch offen": "Alles gut. Entscheide in Ruhe, wir melden uns ohnehin persönlich bei dir.",
+         "Kann nicht, gern ein anderer Weg zum Kennenlernen": "Kein Problem. Dann finden wir einen anderen Weg, uns kennenzulernen." } });
+  const nQ = Q.length, words = ["", "einen Klick", "zwei Klicks", "drei Klicks", "vier Klicks"];
+  $(".xs-m", xstart).textContent = `ca. 60 Sekunden · ohne Ton · ${nQ} Klicks`;
+  $("#xpTeaser small").textContent = `Dein Weg zu TripleA in 60 Sekunden, mit ${nQ} Klicks`;
+  const S = [{ auto: 5600, html: `<p class="xk ln">Dein Weg zu TripleA Trainer®</p><p class="xq big ln" style="--d:250">Vertrieb kannst du.</p><p class="xq big ln" style="--d:1100"><em>Jetzt bring es anderen bei.</em></p><p class="xlead ln" style="--d:2100">${words[nQ].replace(/^./, c => c.toUpperCase())}. Danach weißt du, wie dein Weg bei uns aussieht.</p>` }];
+  Q.slice(0, 3).forEach(q => S.push(q));
+  S.push({ auto: 8000, html: `<p class="xk ln">So geht es weiter</p><p class="xq ln" style="--d:150">Vier Schritte. <em>Ein klarer Weg.</em></p>
+    <div class="xpath"><i class="line"></i>
+      <div class="st ln" style="--d:500"><span class="dot">1</span><div><b>Kennenlerntag</b><span class="s">Ein Tag mit uns. Danach steht fest, wo du passt.</span></div></div>
+      <div class="st ln" style="--d:1500"><span class="dot">2</span><div><b>Hospitation</b><span class="s">Du erlebst die Methode live im Training.</span></div></div>
+      <div class="st ln" style="--d:2500"><span class="dot">3</span><div><b>Trainerakademie</b><span class="s">BDVT-Audit und TripleA-Zertifizierung.</span></div></div>
+      <div class="st ln" style="--d:3500"><span class="dot">4</span><div><b>Dein Einsatz</b><span class="s">Projekte über 6 bis 18 Monate, bundesweit.</span></div></div>
+    </div>` });
+  if (Q[3]) S.push(Q[3]);
+  S.push({ final: true });
+  let qi = 0; S.forEach(sc => { if (sc.q) sc.k = `Frage ${++qi} von ${nQ}`; });
+
+  const qHtml = sc => `<p class="xk ln">${sc.k}</p><p class="xq ln" style="--d:120">${esc(sc.t)}</p>${sc.sub ? `<p class="xlead ln" style="--d:220">${esc(sc.sub)}</p>` : ""}
+    <div class="xopts ln" style="--d:380" role="group" aria-label="${esc(sc.t)}">${sc.o.map(([v, l]) => `<button type="button" class="xo" data-v="${esc(v)}" data-ripple><span class="ck">${CK}</span>${esc(l)}</button>`).join("")}</div>
+    <div class="xreact" aria-live="polite"><span class="av">${MARK}</span><div><p></p></div></div>
+    <button type="button" class="xskipq ln" style="--d:900">Frage überspringen</button>`;
+  const finalHtml = () => {
+    const items = Q.filter(q => picks[q.q]).map(q => `<li>${CK}${esc(q.o.find(o => o[0] === picks[q.q])[1])}</li>`).join("");
+    return items
+      ? `<p class="xk ln">Passt.</p><p class="xq ln" style="--d:150">Deine Antworten stehen <em>schon im Formular.</em></p><ul class="xlist ln" style="--d:450">${items}</ul>
+         <p class="xlead ln" style="--d:700">Fehlen nur noch Kontakt und Lebenslauf. Zwei Minuten, dann ist deine Bewerbung da.</p>
+         <div class="xcta ln" style="--d:900"><button type="button" class="btn terra" data-xgo data-ripple>Bewerbung abschließen <span class="arr">→</span></button><button type="button" class="xagain" data-xagain>Nochmal ansehen</button></div>`
+      : `<p class="xk ln">Bereit?</p><p class="xq ln" style="--d:150">Drei Minuten. <em>Kein Anschreiben.</em></p>
+         <p class="xlead ln" style="--d:500">Kontakt, ein paar Klicks zu deiner Erfahrung und dein Lebenslauf oder LinkedIn-Profil. Mehr braucht es nicht.</p>
+         <div class="xcta ln" style="--d:800"><button type="button" class="btn terra" data-xgo data-ripple>Jetzt bewerben <span class="arr">→</span></button><button type="button" class="xagain" data-xagain>Nochmal ansehen</button></div>`;
+  };
+  segs.innerHTML = S.map(() => "<i><b></b></i>").join("");
+  const fills = $$("b", segs);
+  scenesEl.innerHTML = S.map((sc, i) => `<div class="scene" data-i="${i}" aria-hidden="true">${sc.q ? qHtml(sc) : sc.html || ""}</div>`).join("");
+  const sceneEls = $$(".scene", scenesEl);
+
+  let cur = -1, el = 0, dur = 0, paused = false, last = 0, visible = false, running = false;
+  const setPaused = v => { paused = v; pauseBtn.classList.toggle("paused", v); pauseBtn.setAttribute("aria-label", v ? "Weiter abspielen" : "Pause"); };
+  function frame(t){
+    const dt = last ? Math.min(120, t - last) : 0; last = t;
+    if (dur && !paused && visible && !document.hidden) {
+      el += dt; fills[cur].style.transform = `scaleX(${Math.min(1, el / dur)})`;
+      if (el >= dur) { dur = 0; if (cur < S.length - 1) show(cur + 1); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function markQ(e, sc){
+    const v = picks[sc.q];
+    $$(".xo", e).forEach(b => b.classList.toggle("sel", b.dataset.v === v));
+    $(".xopts", e).classList.toggle("done", !!v);
+    const r = $(".xreact", e); $("p", r).textContent = v ? (REACT[v] || "") : ""; r.classList.toggle("on", !!v);
+    $(".xskipq", e).hidden = !!v;
+  }
+  function show(i){
+    if (i < 0 || i >= S.length) return;
+    if (cur >= 0) { sceneEls[cur].classList.remove("on"); sceneEls[cur].setAttribute("aria-hidden", "true"); }
+    cur = i; const sc = S[i], e = sceneEls[i];
+    if (sc.final) e.innerHTML = finalHtml();
+    if (sc.q) markQ(e, sc);
+    void e.offsetWidth; e.classList.add("on"); e.removeAttribute("aria-hidden");
+    fills.forEach((f, k) => f.style.transform = `scaleX(${k < i ? 1 : 0})`);
+    el = 0; dur = sc.auto || (sc.q && picks[sc.q] ? REACT_MS : 0);
+    xbg.style.transform = `translateY(calc(-50% + ${i % 2 ? 14 : -14}px)) translateX(${-i * 10}px) rotate(${i * 1.4}deg)`;
+    backBtn.disabled = i === 0;
+  }
+  function choose(sc, v){
+    picks[sc.q] = v;
+    const r = $$(`input[name="${sc.q}"]`, form).find(x => x.value === v);
+    if (r) { r.checked = true; const q = r.closest(".q"); if (q) q.classList.remove("err"); }
+    saveDraft();
+    markQ(sceneEls[cur], sc);
+    el = 0; dur = REACT_MS; setPaused(false);
+    fills[cur].style.transform = "scaleX(0)";
+  }
+  function handoff(){
+    setPaused(true);
+    const n = Object.keys(picks).length, msg = n ? "Deine Antworten aus dem Check sind schon drin. Jetzt nur noch Kontakt und Lebenslauf." : "";
+    let target = panes.findIndex((p, i) => i < LAST && !paneOk(i)); if (target < 0) target = LAST;
+    if (target !== step) go(target, msg); else showReact(msg);
+    $("#bewerben").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (matchMedia("(pointer:fine)").matches) setTimeout(() => { const f = $(".pane.on input:not([type=radio]):not([type=checkbox]):not([type=file])"); if (f && !f.value) f.focus({ preventScroll: true }); }, 700);
+  }
+  function start(){
+    xstart.classList.add("gone"); ctrl.hidden = false; setPaused(false);
+    if (!running) { running = true; requestAnimationFrame(frame); }
+    show(0);
+  }
+  $("#xplay").addEventListener("click", start);
+  pauseBtn.addEventListener("click", () => setPaused(!paused));
+  backBtn.addEventListener("click", () => show(cur - 1));
+  stage.addEventListener("click", e => {
+    const o = e.target.closest(".xo"), sc = S[cur];
+    if (o && sc && sc.q) { choose(sc, o.dataset.v); return; }
+    if (e.target.closest(".xskipq")) { show(cur + 1); return; }
+    if (sceneEls[cur] && sceneEls[cur].contains(e.target) && S[cur].q && picks[S[cur].q] && e.target.closest(".xreact")) { show(cur + 1); return; }
+    if (e.target.closest("[data-xgo]")) { handoff(); return; }
+    if (e.target.closest("[data-xagain]")) { show(0); setPaused(false); }
+  });
+  $("#xpTeaser").addEventListener("click", e => {
+    e.preventDefault();
+    xp.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (!running) setTimeout(start, reduce ? 0 : 650);
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => { visible = en.intersectionRatio > .35; }), { threshold: [0, .35, .6] }).observe(stage);
+  else visible = true;
+}
 
 /* ---------- Absenden an make.com ---------- */
 function refId(d){ const p = n => String(n).padStart(2, "0"), a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = ""; crypto.getRandomValues(new Uint8Array(4)).forEach(x => r += a[x % a.length]); return `BW-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`; }
